@@ -6,9 +6,9 @@ build = "build.rs"
 
 
 [profile.release]
-debug = 2    
-opt-level = 3  
-lto = false   
+debug = 2
+opt-level = 3
+lto = false
 
 [dependencies]
 # Required runtime boot architecture
@@ -16,39 +16,41 @@ cortex-m = { version = "0.7.6", features = ["inline-asm"] }
 cortex-m-rt = "0.7.0"
 static_cell = "2.1.0"
 portable-atomic = { version = "1.0", features = ["critical-section"] }
-smart-leds = "0.4.0"
-defmt = "0.3.8"
-defmt-rtt = "0.4.1"
-fixed = "1.23.1"
-fixed-macro = "1.2"
+defmt = "1.2.0"
+defmt-rtt = "1.3.1"
 panic-probe = { version = "0.3.2", features = ["print-defmt"] }
 libm = "0.2.16"
 embedded-io-async = "0.7.0"
 
 # Embassy crates
-embassy-rp = { git = "https://github.com/HenriqueDomiciano/embassy", branch = "feat/add-pio-baud-rate-update", features = ["defmt", "time-driver", "critical-section-impl", "rp2040"] }
-
-embassy-executor = { git = "https://github.com/HenriqueDomiciano/embassy", branch = "feat/add-pio-baud-rate-update", features = [
-    "executor-thread",
-    "platform-cortex-m",
-    "defmt",
+embassy-rp = { git = "https://github.com/embassy-rs/embassy", features = [
+  "defmt",
+  "time-driver",
+  "critical-section-impl",
+  "rp2040",
 ] }
 
-embassy-time = { git = "https://github.com/HenriqueDomiciano/embassy", branch = "feat/add-pio-baud-rate-update", features = [
-    "defmt",
-    "defmt-timestamp-uptime",
+embassy-executor = { git = "https://github.com/embassy-rs/embassy", features = [
+  "executor-thread",
+  "platform-cortex-m",
+  "defmt",
 ] }
 
-embassy-usb = { git = "https://github.com/HenriqueDomiciano/embassy", branch = "feat/add-pio-baud-rate-update", features = [
-    "defmt",
-    "max-interface-count-8",
+embassy-time = { git = "https://github.com/embassy-rs/embassy", features = [
+  "defmt",
+  "defmt-timestamp-uptime",
 ] }
 
-embassy-futures = { git = "https://github.com/HenriqueDomiciano/embassy", branch = "feat/add-pio-baud-rate-update" }
+embassy-usb = { git = "https://github.com/embassy-rs/embassy", features = [
+  "defmt",
+  "max-interface-count-8",
+] }
 
-embassy-embedded-hal = { git = "https://github.com/HenriqueDomiciano/embassy", branch = "feat/add-pio-baud-rate-update" }
+embassy-futures = { git = "https://github.com/embassy-rs/embassy" }
 
-embassy-sync = { git = "https://github.com/HenriqueDomiciano/embassy", branch = "feat/add-pio-baud-rate-update" }
+embassy-embedded-hal = { git = "https://github.com/embassy-rs/embassy" }
+
+embassy-sync = { git = "https://github.com/embassy-rs/embassy" }
 
 [package.metadata.embassy_rp]
 task_arena_size = 65536
@@ -58,3 +60,4 @@ default = ["rp-2040-zero"]
 
 rp-2040-zero = []
 rp-2040-board-dev = []
+

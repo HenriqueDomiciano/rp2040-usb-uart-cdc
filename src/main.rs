@@ -93,10 +93,10 @@ async fn main(spawner: Spawner) {
         ..
     } = Pio::new(p.PIO1, Irqs);
 
-    let uart1 = PioUart::new(115_200, &mut common, sm0, sm1, p.PIN_27, p.PIN_2);
-    let uart2 = PioUart::new(115_200, &mut common, sm2, sm3, p.PIN_28, p.PIN_1);
+    let uart1 = PioUart::new(STARTING_BAUD_RATE, &mut common, sm0, sm1, p.PIN_27, p.PIN_2);
+    let uart2 = PioUart::new(STARTING_BAUD_RATE, &mut common, sm2, sm3, p.PIN_28, p.PIN_1);
     let uart3 = PioUart::new(
-        115_200,
+        STARTING_BAUD_RATE,
         &mut common_pio1,
         sm0_pio1,
         sm1_pio1,
