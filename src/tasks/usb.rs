@@ -2,7 +2,7 @@ use core::sync::atomic::Ordering;
 
 use embassy_futures::select::{select, select3};
 use embassy_rp::{peripherals::USB, usb::Driver};
-use embassy_usb::{class::cdc_acm::CdcAcmClass, driver::EndpointError, UsbDevice};
+use embassy_usb::{class::cdc_acm::device::CdcAcmClass, driver::EndpointError, UsbDevice};
 
 use crate::bridge::channels::BridgeChannels;
 
@@ -117,6 +117,7 @@ impl From<EndpointError> for Disconnected {
         match val {
             EndpointError::BufferOverflow => panic!("Buffer overflow"),
             EndpointError::Disabled => Disconnected {},
+            _ => panic!("Some endpoint error occurred"),
         }
     }
 }

@@ -15,12 +15,11 @@ impl<'d> SingleWs2812<'d> {
 
         const TIMER_BASE: u32 = 0x40054000;
         let timer_raw_l = (TIMER_BASE + 0x28) as *const u32;
-
         loop {
             let mut corrupted = false;
-            let start_time = unsafe { timer_raw_l.read_volatile() };
 
             cortex_m::interrupt::free(|_| {
+                let start_time = unsafe { timer_raw_l.read_volatile() };
                 for &byte in &colors {
                     for bit in (0..8).rev() {
                         let is_high = (byte >> bit) & 1 == 1;
@@ -40,16 +39,15 @@ impl<'d> SingleWs2812<'d> {
                         }
                     }
                 }
+                self.pin.set_low();
+
+                let end_time = unsafe { timer_raw_l.read_volatile() };
+                let elapsed_us = end_time.wrapping_sub(start_time);
+
+                if elapsed_us > 38 {
+                    corrupted = true;
+                }
             });
-
-            self.pin.set_low();
-
-            let end_time = unsafe { timer_raw_l.read_volatile() };
-            let elapsed_us = end_time.wrapping_sub(start_time);
-
-            if elapsed_us > 38 {
-                corrupted = true;
-            }
 
             if !corrupted {
                 break;

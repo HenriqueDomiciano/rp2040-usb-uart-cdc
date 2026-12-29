@@ -1,8 +1,6 @@
 use embassy_rp::{peripherals::USB, usb::Driver, Peri};
-use embassy_usb::{
-    class::cdc_acm::{CdcAcmClass, State},
-    UsbDevice,
-};
+use embassy_usb::class::cdc_acm::device::{CdcAcmClass, Config, State};
+use embassy_usb::UsbDevice;
 use static_cell::StaticCell;
 
 use crate::{tasks::usb::TripleCdcControlHandler, Irqs, BRIDGE0, BRIDGE1, BRIDGE2};
@@ -45,19 +43,19 @@ impl UsbStack {
         let class0 = {
             static STATE: StaticCell<State> = StaticCell::new();
             let state = STATE.init(State::new());
-            CdcAcmClass::new(&mut builder, state, 64)
+            CdcAcmClass::new(&mut builder, state, Config::new())
         };
 
         let class1 = {
             static STATE: StaticCell<State> = StaticCell::new();
             let state = STATE.init(State::new());
-            CdcAcmClass::new(&mut builder, state, 64)
+            CdcAcmClass::new(&mut builder, state, Config::new())
         };
 
         let class2 = {
             static STATE: StaticCell<State> = StaticCell::new();
             let state = STATE.init(State::new());
-            CdcAcmClass::new(&mut builder, state, 64)
+            CdcAcmClass::new(&mut builder, state, Config::new())
         };
         let usb = builder.build();
 

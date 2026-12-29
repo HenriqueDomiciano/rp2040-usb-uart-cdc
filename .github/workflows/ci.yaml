@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
 
 jobs:
   # ─── Unit Tests (host, no hardware needed) ──────────────────────────────────
@@ -35,10 +35,10 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: thumbv6m-none-eabi
-      
+
       - name: Install system dependencies
-        run: sudo apt update ; sudo apt upgrade ; sudo apt-get install -y libudev-dev
-      
+        run: sudo apt upgrade ; sudo apt-get install -y libudev-dev
+
       - name: Install flip-link
         run: cargo install flip-link
 
@@ -55,7 +55,7 @@ jobs:
 
       - name: Upload UF2 artifact
         uses: actions/upload-artifact@v4
-        
+
         with:
           name: rp2040-project-${{ github.sha }}
           path: rp2040-project.uf2
